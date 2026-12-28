@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "lilac",
+  "version": "${version}",
+  "name": "LiLaC (UNOFFICIAL)",
+  "description": "Common Fabric code and resource loading APIs for opekope2's mods.",
+  "provides": [
+    "lilac-api"
+  ],
+  "authors": [
+    "opekope2"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/mod/lilac",
+    "sources": "https://github.com/JustHari01/LiLaC-1.21.1-Fabric-Port"
+  },
+  "license": "MIT",
+  "icon": "assets/lilac/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "adapter": "kotlin",
+        "value": "opekope2.lilac.internal.resource.loading.ResourceLoadingSession$Companion"
+      },
+      {
+        "adapter": "kotlin",
+        "value": "opekope2.lilac.impl.tick.TickNotifier"
+      }
+    ],
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "opekope2.lilac.impl.LilacClient"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "fabric-language-kotlin": ">=1.12.3+kotlin.2.0.21",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

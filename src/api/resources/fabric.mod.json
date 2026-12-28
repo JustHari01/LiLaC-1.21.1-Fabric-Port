@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lilac-api",
+  "version": "${version}",
+  "name": "LiLaC API (UNOFFICIAL)",
+  "description": "Optional API for the unofficial LiLaC port.",
+  "authors": ["opekope2"],
+  "contact": {"sources": "https://github.com/JustHari01/LiLaC-1.21.1-Fabric-Port"},
+  "license": "MIT",
+  "icon": "assets/lilac-api/icon.png",
+  "environment": "*",
+  "depends": {"fabricloader": ">=0.16.14", "minecraft": "1.21.1", "java": ">=21"}
+}

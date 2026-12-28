@@ -1,0 +1,46 @@
+plugins {
+    id 'fabric-loom' version '1.13.6'
+    id 'org.jetbrains.kotlin.jvm' version '2.0.21'
+}
+version = project.mod_version
+group = project.maven_group
+base { archivesName = 'lilac-fabric-unofficial' }
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { filter { line -> line.replace('${version}', project.version.toString()) } }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+kotlin { jvmToolchain(21) }
+java { withSourcesJar() }
+jar { from('LICENSE') }
+
+// The standalone API can be embedded by mods that make LiLaC optional.
+def apiDev = tasks.register('apiDevJar', Jar) {
+    dependsOn tasks.named('classes')
+    archiveClassifier = 'api-dev'
+    from(sourceSets.main.output.classesDirs) {
+        include 'opekope2/lilac/api/**', 'opekope2/lilac/annotation/**',
+                'opekope2/lilac/exception/**', 'opekope2/lilac/util/**'
+    }
+    from('src/api/resources') { filesMatching('fabric.mod.json') {
+        filter { line -> line.replace('${version}', project.version.toString()) }
+    } }
+    from('LICENSE')
+}
+tasks.register('remapApiJar', net.fabricmc.loom.task.RemapJarTask) {
+    dependsOn apiDev
+    inputFile = apiDev.flatMap { it.archiveFile }
+    archiveClassifier = 'api'
+}
+tasks.named('assemble') { dependsOn tasks.named('remapApiJar') }
